@@ -1,0 +1,43 @@
+[package]
+name = "promptgate"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+authors = ["William Ayala <williamayal@gmail.com>"]
+description = "A small prompt firewall: screens prompts for injection, jailbreaks and exfiltration before they reach an LLM agent."
+repository = "https://github.com/williamayal/promptgate"
+readme = "README.md"
+keywords = ["llm", "security", "prompt-injection", "guardrails", "firewall"]
+categories = ["web-programming::http-server", "text-processing"]
+
+[[bin]]
+name = "promptgate-server"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio", "tracing"] }
+base64 = "0.22"
+lru = "0.16"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "fmt", "json", "env-filter"] }
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
